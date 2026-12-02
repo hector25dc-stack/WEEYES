@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WE-EYES —Ciberseguridad</title>
+  <style>
+    :root {
+      --bg-negro: #03050c;
+      --bg-panel: #080c1c;
+      --bg-tarjeta: rgba(12, 18, 38, 0.84);
+      --borde-cristal: rgba(139, 92, 246, 0.32);
+      --borde-brillo: rgba(0, 210, 255, 0.6);
+      --morado: #9333ea;
+      --morado-neon: #c084fc;
+      --azul: #0284c7;
+      --azul-neon: #00d2ff;
+      --cian: #38bdf8;
+      --texto-blanco: #f8fafc;
+      --texto-gris: #cbd5e1;
+      --fuente: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-negro);
+      color: var(--texto-blanco);
+      font-family: var(--fuente);
+      font-size: 16px;
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+  
+    .escena-fondo {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 58% 48%, rgba(147, 51, 234, 0.24) 0%, rgba(0, 210, 255, 0.13) 34%, transparent 68%),
+        radial-gradient(circle at 18% 82%, rgba(2, 132, 199, 0.16) 0%, transparent 52%),
+        linear-gradient(135deg, #020308 0%, #070b1a 50%, #03040a 100%);
+    }
+
+    .escena-fondo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 210, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.045) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at 58% 50%, black 35%, transparent 82%);
+      -webkit-mask-image: radial-gradient(circle at 58% 50%, black 35%, transparent 82%);
+    }
+
+    .escena-fondo svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 12px rgba(0, 210, 255, 0.75)) drop-shadow(0 0 24px rgba(168, 85, 247, 0.65));
+      animation: pulsoEnergia 4.5s infinite alternate ease-in-out;
+    }
+
+    @keyframes pulsoEnergia {
+      0% { opacity: 0.45; transform: scale(0.99); }
+      50% { opacity: 0.88; }
+      100% { opacity: 0.55; transform: scale(1.015); }
+    }
+
+  
+    .barra-lateral {
+      width: 290px;
+      background: rgba(7, 10, 22, 0.9);
+      backdrop-filter: blur(18px);
+      border-right: 1px solid var(--borde-cristal);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 2;
+      box-shadow: 8px 0 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .marca {
+      padding: 26px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      background: linear-gradient(135deg, rgba(88, 28, 135, 0.25), transparent);
+    }
+
+    .logo-robot {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #0f172a, #03050c);
+      border: 1.8px solid var(--azul-neon);
+      box-shadow: 0 0 24px rgba(0, 210, 255, 0.4), inset 0 0 14px rgba(147, 51, 234, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .marca-titulo {
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: 2.5px;
+      background: linear-gradient(90deg, #ffffff 10%, var(--azul-neon) 55%, var(--morado-neon) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .marca-sub {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--cian);
+      margin-top: 2px;
+    }
+
+    .menu {
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .boton-menu {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--texto-gris);
+      padding: 15px 18px;
+      border-radius: 14px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.22s ease;
+    }
+
+    .boton-menu:hover {
+      background: rgba(147, 51, 234, 0.18);
+      color: #ffffff;
+      transform: translateX(4px);
+    }
+
+    .boton-menu.activo {
+      background: linear-gradient(90deg, rgba(147, 51, 234, 0.32), rgba(0, 210, 255, 0.2));
+      border: 1px solid rgba(0, 210, 255, 0.5);
+      border-left: 5px solid var(--azul-neon);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 210, 255, 0.2);
+    }
+
+    .icono-menu {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      color: var(--azul-neon);
+    }
+
+    
+    .principal {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      z-index: 1;
+    }
+
+    .cabecera {
+      padding: 22px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      background: rgba(4, 6, 14, 0.55);
+      backdrop-filter: blur(12px);
+    }
+
+    .cabecera h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .pildora-estado {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(12, 18, 38, 0.9);
+      border: 1px solid rgba(0, 210, 255, 0.45);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #e0f2fe;
+      box-shadow: 0 0 18px rgba(0, 210, 255, 0.18);
+    }
+
+    .punto-pulso {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--azul-neon);
+      box-shadow: 0 0 10px var(--azul-neon);
+      animation: latido 2s infinite;
+    }
+
+    @keyframes latido {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+
+    .contenido {
+      padding: 28px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 1360px;
+      width: 100%;
+    }
+
+    .oculto {
+      display: none !important;
+    }
+
+    /* Tarjetas métricas */
+    .rejilla-metricas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .tarjeta-metrica {
+      background: var(--bg-tarjeta);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--borde-cristal);
+      border-radius: 20px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .tarjeta-metrica:hover {
+      transform: translateY(-3px);
+      border-color: var(--borde-brillo);
+      box-shadow: 0 14px 32px rgba(0, 210, 255, 0.16);
+    }
+
+    .tarjeta-metrica::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 20px; right: 20px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--morado), var(--azul-neon));
+      border-radius: 0 0 4px 4px;
+    }
+
+    .metrica-titulo {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--cian);
+    }
+
+    .metrica-valor {
+      font-size: 2.6rem;
+      font-weight: 900;
+      margin: 10px 0 6px;
+      background: linear-gradient(90deg, #ffffff, #bae6fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .metrica-pie {
+      font-size: 0.92rem;
+      color: var(--texto-gris);
+    }
+
+    /* Paneles y Gráficas */
+    .dos-columnas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 24px;
+    }
+
+    .panel {
+      background: var(--bg-tarjeta);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--borde-cristal);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .panel-titulo {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    
+    .contenedor-donut {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding: 10px 0;
+    }
+
+    .leyenda-grafica {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 190px;
+    }
+
+    .item-leyenda {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .marca-color {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-right: 8px;
+    }
+
+  
+    .fila-barra {
+      margin-bottom: 18px;
+    }
+
+    .fila-barra:last-child {
+      margin-bottom: 0;
+    }
+
+    .barra-texto {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .barra-fondo {
+      width: 100%;
+      height: 14px;
+      background: rgba(3, 5, 12, 0.9);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+    }
+
+    .barra-relleno {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    
+    .grafica-linea-caja {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    
+    .tabla-contenedor {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 8px;
+      font-size: 1rem;
+      text-align: left;
+    }
+
+    th {
+      color: var(--azul-neon);
+      font-weight: 700;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+    }
+
+    tbody tr {
+      background: rgba(7, 11, 26, 0.78);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(147, 51, 234, 0.18);
+      transform: scale(1.003);
+    }
+
+    td {
+      padding: 16px 18px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    td:first-child {
+      border-left: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 12px 0 0 12px;
+    }
+
+    td:last-child {
+      border-right: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 0 12px 12px 0;
+    }
+
+    
+    .etiqueta {
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .critico { background: rgba(168, 85, 247, 0.25); color: #f3e8ff; border: 1px solid #c084fc; }
+    .alto    { background: rgba(14, 165, 233, 0.25); color: #bae6fd; border: 1px solid #38bdf8; }
+    .medio   { background: rgba(99, 102, 241, 0.25); color: #c7d2fe; border: 1px solid #818cf8; }
+    .bajo    { background: rgba(45, 212, 191, 0.2); color: #ccfbf1; border: 1px solid #2dd4bf; }
+
+    .est-abierta  { background: rgba(126, 34, 206, 0.35); color: #f3e8ff; border: 1px solid #a855f7; }
+    .est-proceso  { background: rgba(29, 78, 216, 0.35); color: #dbeafe; border: 1px solid #60a5fa; }
+    .est-mitigada { background: rgba(6, 182, 212, 0.25); color: #cffafe; border: 1px solid #22d3ee; }
+
+    
+    .barra-escaneo {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    input, select {
+      background: rgba(3, 5, 12, 0.92);
+      border: 1px solid rgba(147, 51, 234, 0.45);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--azul-neon);
+      box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.18);
+    }
+
+    .boton {
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 13px 24px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--morado), var(--azul));
+      color: #ffffff;
+      box-shadow: 0 6px 22px rgba(147, 51, 234, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .boton:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0, 210, 255, 0.45);
+    }
+
+    .boton:disabled {
+      opacity: 0.6;
+      cursor: wait;
+      transform: none;
+    }
+
+    .boton-accion {
+      background: rgba(0, 210, 255, 0.14);
+      border: 1px solid rgba(0, 210, 255, 0.45);
+      box-shadow: none;
+      padding: 8px 16px;
+      font-size: 0.94rem;
+      border-radius: 10px;
+    }
+
+    .boton-accion:hover {
+      background: rgba(0, 210, 255, 0.28);
+    }
+
+    .consola {
+      background: #03050c;
+      border: 1px solid rgba(0, 210, 255, 0.35);
+      border-radius: 14px;
+      padding: 20px;
+      font-size: 1rem;
+      color: #bae6fd;
+      min-height: 185px;
+      line-height: 1.8;
+      box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.7);
+    }
+
+    
+    .modal-fondo {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 4, 10, 0.84);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-caja {
+      background: var(--bg-panel);
+      border: 1.5px solid var(--azul-neon);
+      border-radius: 22px;
+      max-width: 580px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 35px rgba(147, 51, 234, 0.35);
+    }
+
+    @media (max-width: 840px) {
+      body { flex-direction: column; }
+      .barra-lateral { width: 100%; }
+      .contenido { padding: 20px; }
+      .dos-columnas { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <div class="escena-fondo" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hazAzul" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#9333ea" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#00d2ff" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#9333ea" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="hazMorado" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#0284c7" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#c084fc" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#00d2ff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M 790 0 L 735 190 L 810 295 L 705 460 L 795 575 L 695 750 L 750 900" fill="none" stroke="url(#hazAzul)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 735 190 L 620 265 L 555 245" fill="none" stroke="url(#hazMorado)" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M 810 295 L 925 370 L 990 350" fill="none" stroke="url(#hazAzul)" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M 705 460 L 580 530 L 510 595" fill="none" stroke="url(#hazMorado)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 795 575 L 915 645 L 985 710" fill="none" stroke="url(#hazAzul)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="735" cy="190" r="4" fill="#00d2ff"/>
+      <circle cx="810" cy="295" r="4" fill="#c084fc"/>
+      <circle cx="705" cy="460" r="4.5" fill="#00d2ff"/>
+      <circle cx="795" cy="575" r="4" fill="#c084fc"/>
+    </svg>
+  </div>
+
+  
+  <aside class="barra-lateral">
+    <div class="marca">
+      <div class="logo-robot">
+        <svg viewBox="0 0 64 64" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="22" y1="14" x2="22" y2="6" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="22" cy="5" r="2.8" fill="#00d2ff"/>
+          <line x1="42" y1="14" x2="42" y2="6" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="42" cy="5" r="2.8" fill="#00d2ff"/>
+          <rect x="5" y="25" width="5" height="14" rx="2.5" fill="#00d2ff"/>
+          <rect x="54" y="25" width="5" height="14" rx="2.5" fill="#00d2ff"/>
+          <rect x="12" y="14" width="40" height="34" rx="9" fill="#080c1c" stroke="#c084fc" stroke-width="2.5"/>
+          <rect x="16" y="21" width="32" height="14" rx="4" fill="#03050c" stroke="#00d2ff" stroke-width="1.8"/>
+          <circle cx="25" cy="28" r="4.2" fill="#00d2ff"/>
+          <circle cx="26" cy="27" r="1.3" fill="#ffffff"/>
+          <circle cx="39" cy="28" r="4.2" fill="#c084fc"/>
+          <circle cx="40" cy="27" r="1.3" fill="#ffffff"/>
+          <line x1="24" y1="41" x2="40" y2="41" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+          <line x1="27" y1="44" x2="37" y2="44" stroke="#c084fc" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M24 48H40L44 56H20L24 48Z" fill="#1e1b4b" stroke="#00d2ff" stroke-width="2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="marca-titulo">WE-EYES</div>
+        <div class="marca-sub">CIBERSEGURIDAD</div>
+      </div>
+    </div>
+
+    <nav class="menu">
+      <button class="boton-menu activo" data-vista="panel" onclick="cambiarVista('panel')">
+        <svg class="icono-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        1. Panel y Gráficas
+      </button>
+      <button class="boton-menu" data-vista="rastreo" onclick="cambiarVista('rastreo')">
+        <svg class="icono-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        2. Rastreo de Activos
+      </button>
+      <button class="boton-menu" data-vista="hallazgos" onclick="cambiarVista('hallazgos')">
+        <svg class="icono-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        3. Hallazgos
+      </button>
+      <button class="boton-menu" data-vista="reportes" onclick="cambiarVista('reportes')">
+        <svg class="icono-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        4. Reportes y Perfiles
+      </button>
+    </nav>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="principal">
+    <header class="cabecera">
+      <h1 id="titulo-vista">Panel General de Superficie de Ataque</h1>
+      <div class="pildora-estado">
+        <span class="punto-pulso"></span>
+        Monitoreo Activo
+      </div>
+    </header>
+
+    <!-- APARTADO 1: PANEL Y GRÁFICAS (SIN TABLA DE HALLAZGOS AQUÍ) -->
+    <section id="vista-panel" class="contenido">
+      <div class="rejilla-metricas">
+        <div class="tarjeta-metrica">
+          <div class="metrica-titulo">Activos Descubiertos</div>
+          <div class="metrica-valor" id="kpi-activos">14</div>
+          <div class="metrica-pie">Subdominios públicos activos</div>
+        </div>
+        <div class="tarjeta-metrica">
+          <div class="metrica-titulo">Riesgo Crítico y Alto</div>
+          <div class="metrica-valor" id="kpi-criticos">4</div>
+          <div class="metrica-pie">Prioridad alta de atención</div>
+        </div>
+        <div class="tarjeta-metrica">
+          <div class="metrica-titulo">Total de Hallazgos</div>
+          <div class="metrica-valor" id="kpi-totales">8</div>
+          <div class="metrica-pie" id="kpi-resueltos">1 vulnerabilidad mitigada</div>
+        </div>
+        <div class="tarjeta-metrica">
+          <div class="metrica-titulo">Nivel de Protección</div>
+          <div class="metrica-valor" id="kpi-proteccion">74%</div>
+          <div class="metrica-pie">Seguridad perimetral global</div>
+        </div>
+      </div>
+
+      <div class="dos-columnas">
+        <!-- GRÁFICA 1: DONUT DE DISTRIBUCIÓN DE SEVERIDAD -->
+        <div class="panel">
+          <div class="panel-titulo">
+            <span>Distribución de Severidad</span>
+          </div>
+          <div class="contenedor-donut">
+            <svg width="190" height="190" viewBox="0 0 200 200" id="grafica-donut"></svg>
+            <div class="leyenda-grafica" id="leyenda-donut"></div>
+          </div>
+        </div>
+
+        <!-- GRÁFICA 2: BARRAS DE PUERTOS Y PROTOCOLOS -->
+        <div class="panel">
+          <div class="panel-titulo">
+            <span>Servicios y Puertos Expuestos</span>
+          </div>
+          <div style="padding-top: 6px;">
+            <div class="fila-barra">
+              <div class="barra-texto"><span>Puerto 443 — Navegación Cifrada</span><span>78%</span></div>
+              <div class="barra-fondo"><div class="barra-relleno" style="width: 78%; background: linear-gradient(90deg, #0284c7, #00d2ff);"></div></div>
+            </div>
+            <div class="fila-barra">
+              <div class="barra-texto"><span>Puerto 80 — Tráfico Web Abierto</span><span>21%</span></div>
+              <div class="barra-fondo"><div class="barra-relleno" style="width: 21%; background: linear-gradient(90deg, #7e22ce, #c084fc);"></div></div>
+            </div>
+            <div class="fila-barra">
+              <div class="barra-texto"><span>Puerto 8080 — Entornos Internos</span><span>14%</span></div>
+              <div class="barra-fondo"><div class="barra-relleno" style="width: 14%; background: linear-gradient(90deg, #9333ea, #e879f9);"></div></div>
+            </div>
+            <div class="fila-barra">
+              <div class="barra-texto"><span>Puerto 993 — Correo Seguro</span><span>7%</span></div>
+              <div class="barra-fondo"><div class="barra-relleno" style="width: 7%; background: linear-gradient(90deg, #2563eb, #38bdf8);"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRÁFICA 3: EVOLUCIÓN DE EXPOSICIÓN EN ESCANEOS -->
+      <div class="panel">
+        <div class="panel-titulo">
+          <span>Tendencia de Detección y Mitigación por Semana</span>
+        </div>
+        <div class="grafica-linea-caja">
+          <svg viewBox="0 0 820 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="areaMorada" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#a855f7" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#a855f7" stop-opacity="0.0"/>
+              </linearGradient>
+              <linearGradient id="areaAzul" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00d2ff" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#00d2ff" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+            <!-- Líneas guía -->
+            <line x1="60" y1="30" x2="780" y2="30" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 4"/>
+            <line x1="60" y1="80" x2="780" y2="80" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 4"/>
+            <line x1="60" y1="130" x2="780" y2="130" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 4"/>
+            <line x1="60" y1="180" x2="780" y2="180" stroke="rgba(148,163,184,0.25)"/>
+
+            <!-- Área y curva Hallazgos Detectados -->
+            <polygon points="80,145 220,115 360,70 500,85 640,65 760,75 760,180 80,180" fill="url(#areaMorada)"/>
+            <polyline points="80,145 220,115 360,70 500,85 640,65 760,75" fill="none" stroke="#c084fc" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Área y curva Vulnerabilidades Mitigadas -->
+            <polygon points="80,170 220,155 360,135 500,110 640,85 760,55 760,180 80,180" fill="url(#areaAzul)"/>
+            <polyline points="80,170 220,155 360,135 500,110 640,85 760,55" fill="none" stroke="#00d2ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Puntos -->
+            <circle cx="80" cy="145" r="5" fill="#c084fc"/><circle cx="220" cy="115" r="5" fill="#c084fc"/><circle cx="360" cy="70" r="5" fill="#c084fc"/><circle cx="500" cy="85" r="5" fill="#c084fc"/><circle cx="640" cy="65" r="5" fill="#c084fc"/><circle cx="760" cy="75" r="5" fill="#c084fc"/>
+            <circle cx="80" cy="170" r="5" fill="#00d2ff"/><circle cx="220" cy="155" r="5" fill="#00d2ff"/><circle cx="360" cy="135" r="5" fill="#00d2ff"/><circle cx="500" cy="110" r="5" fill="#00d2ff"/><circle cx="640" cy="85" r="5" fill="#00d2ff"/><circle cx="760" cy="55" r="5" fill="#00d2ff"/>
+
+            <!-- Etiquetas Eje X -->
+            <text x="80" y="205" fill="#cbd5e1" font-size="14" text-anchor="middle">Semana 1</text>
+            <text x="220" y="205" fill="#cbd5e1" font-size="14" text-anchor="middle">Semana 2</text>
+            <text x="360" y="205" fill="#cbd5e1" font-size="14" text-anchor="middle">Semana 3</text>
+            <text x="500" y="205" fill="#cbd5e1" font-size="14" text-anchor="middle">Semana 4</text>
+            <text x="640" y="205" fill="#cbd5e1" font-size="14" text-anchor="middle">Semana 5</text>
+            <text x="760" y="205" fill="#cbd5e1" font-size="14" text-anchor="middle">Semana 6</text>
+
+            <!-- Leyenda superior -->
+            <rect x="460" y="6" width="14" height="14" rx="3" fill="#c084fc"/>
+            <text x="482" y="18" fill="#f8fafc" font-size="14" font-weight="600">Detectados</text>
+            <rect x="610" y="6" width="14" height="14" rx="3" fill="#00d2ff"/>
+            <text x="632" y="18" fill="#f8fafc" font-size="14" font-weight="600">Mitigados</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- APARTADO 2: RASTREO DE ACTIVOS -->
+    <section id="vista-rastreo" class="contenido oculto">
+      <div class="panel">
+        <div class="panel-titulo">
+          <span>Motor de Reconocimiento Pasivo de Subdominios</span>
+        </div>
+        <div class="barra-escaneo">
+          <input type="text" id="campo-dominio" value="dominio-objetivo.edu.mx" style="flex: 1; min-width: 240px;" />
+          <button class="boton" id="boton-escanear" onclick="ejecutarRastreo()">Iniciar Rastreo</button>
+        </div>
+        <div class="consola" id="consola-rastreo">
+          <div>[SISTEMA] Motor de reconocimiento WE-EYES preparado.</div>
+          <div>[LISTO] Presiona el botón para analizar registros DNS públicos y certificados digitales.</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-titulo">
+          <span>Inventario de Activos Digitales</span>
+          <span class="etiqueta alto" id="insignia-inventario">14 Activos</span>
+        </div>
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th>Subdominio</th>
+                <th>Dirección IP</th>
+                <th>Puertos Activos</th>
+                <th>Certificado de Seguridad</th>
+                <th>Criticidad</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-activos"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- APARTADO 3: HALLAZGOS (PESTAÑA EXCLUSIVA) -->
+    <section id="vista-hallazgos" class="contenido oculto">
+      <div class="panel">
+        <div class="panel-titulo">
+          <span>Matriz de Vulnerabilidades y Seguimiento</span>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <select id="filtro-severidad" onchange="renderizarTablaHallazgos()">
+              <option value="TODAS">Severidad: Todas</option>
+              <option value="Crítica">Crítica</option>
+              <option value="Alta">Alta</option>
+              <option value="Media">Media</option>
+              <option value="Baja">Baja</option>
+            </select>
+            <select id="filtro-estado" onchange="renderizarTablaHallazgos()">
+              <option value="TODOS">Estado: Todos</option>
+              <option value="Abierta">Abierta</option>
+              <option value="En Remediación">En Remediación</option>
+              <option value="Mitigada">Mitigada</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Activo</th>
+                <th>Vulnerabilidad Detectada</th>
+                <th>Severidad</th>
+                <th>Puntuación</th>
+                <th>Estado</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-vulnerabilidades"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- APARTADO 4: REPORTES Y PERFILES -->
+    <section id="vista-reportes" class="contenido oculto">
+      <div class="dos-columnas">
+        <div class="panel">
+          <div class="panel-titulo"><span>Exportación de Resultados</span></div>
+          <p style="font-size: 1rem; color: var(--texto-gris); line-height: 1.65; margin-bottom: 22px;">
+            Genera archivos estructurados con el inventario completo de activos digitales, nivel de riesgo y estado de mitigación para su entrega o presentación técnica.
+          </p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button class="boton" onclick="descargarCSV()">Descargar Tabla en Excel (CSV)</button>
+            <button class="boton boton-accion" style="padding: 13px 22px; font-size: 1rem;" onclick="window.print()">Imprimir o Guardar PDF</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-titulo"><span>Perfiles de Acceso al Sistema</span></div>
+          <table>
+            <thead>
+              <tr>
+                <th>Perfil</th>
+                <th>Funciones Autorizadas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight: 800; color: var(--morado-neon);">Administrador</td>
+                <td>Autorización de dominios, ejecución de rastreos y gestión de cuentas.</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 800; color: var(--azul-neon);">Analista</td>
+                <td>Evaluación técnica de hallazgos, asignación de nivel de riesgo y validación de soluciones.</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 800; color: var(--cian);">Auditor</td>
+                <td>Consulta de indicadores y descarga de informes ejecutivos.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VENTANA MODAL DE INSPECCIÓN -->
+  <div id="ventana-modal" class="modal-fondo oculto">
+    <div class="modal-caja">
+      <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+        <div>
+          <div style="font-size: 0.95rem; font-weight: 800; color: var(--morado-neon);" id="modal-codigo"></div>
+          <h3 style="font-size: 1.25rem; color: #ffffff; margin-top: 4px;" id="modal-titulo"></h3>
+        </div>
+        <button onclick="cerrarModal()" style="background: none; border: none; color: #ffffff; font-size: 1.9rem; cursor: pointer; line-height: 1;">&times;</button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+        <div style="background: #040610; padding: 14px; border-radius: 12px; border: 1px solid rgba(168, 85, 247, 0.35);">
+          <span style="font-size: 0.9rem; color: var(--cian); display: block;">Activo Afectado</span>
+          <strong style="font-size: 1rem; color: #ffffff;" id="modal-activo"></strong>
+        </div>
+        <div style="background: #040610; padding: 14px; border-radius: 12px; border: 1px solid rgba(168, 85, 247, 0.35);">
+          <span style="font-size: 0.9rem; color: var(--cian); display: block;">Nivel de Riesgo</span>
+          <strong style="font-size: 1rem; color: #c084fc;" id="modal-riesgo"></strong>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <div style="font-size: 0.95rem; font-weight: 700; color: var(--azul-neon); margin-bottom: 4px;">Descripción del Problema</div>
+        <p id="modal-descripcion" style="font-size: 1rem; color: var(--texto-blanco); line-height: 1.55;"></p>
+      </div>
+
+      <div style="margin-bottom: 18px;">
+        <div style="font-size: 0.95rem; font-weight: 700; color: var(--azul-neon); margin-bottom: 4px;">Solución Recomendada</div>
+        <p id="modal-solucion" style="font-size: 1rem; color: #cffafe; background: rgba(0, 210, 255, 0.12); padding: 14px; border-radius: 12px; border: 1px solid rgba(0, 210, 255, 0.35); line-height: 1.55;"></p>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(168, 85, 247, 0.3); padding-top: 14px;">
+        <span style="font-size: 0.98rem; font-weight: 700; color: #ffffff;">Cambiar Estado:</span>
+        <select id="modal-estado" onchange="cambiarEstadoHallazgo()">
+          <option value="Abierta">Abierta</option>
+          <option value="En Remediación">En Remediación</option>
+          <option value="Mitigada">Mitigada</option>
+        </select>
+      </div>
+    </div>
+  </div>
+   
+   <script>
+    let activos = [
+      { subdominio: 'www.dominio-objetivo.edu.mx', ip: '187.188.42.10', puertos: '80, 443', certificado: 'Válido y Actualizado', criticidad: 'Alta' },
+      { subdominio: 'sistema.dominio-objetivo.edu.mx', ip: '187.188.42.14', puertos: '443', certificado: 'Cifrado Antiguo', criticidad: 'Crítica' },
+      { subdominio: 'aula.dominio-objetivo.edu.mx', ip: '187.188.42.18', puertos: '443', certificado: 'Válido y Actualizado', criticidad: 'Alta' },
+      { subdominio: 'api-servicios.dominio-objetivo.edu.mx', ip: '187.188.42.22', puertos: '443, 8443', certificado: 'Válido y Actualizado', criticidad: 'Crítica' },
+      { subdominio: 'biblioteca.dominio-objetivo.edu.mx', ip: '187.188.42.25', puertos: '80, 443', certificado: 'Válido y Actualizado', criticidad: 'Media' },
+      { subdominio: 'correo.dominio-objetivo.edu.mx', ip: '187.188.42.30', puertos: '443, 993', certificado: 'Válido y Actualizado', criticidad: 'Alta' },
+      { subdominio: 'posgrado.dominio-objetivo.edu.mx', ip: '187.188.42.34', puertos: '443', certificado: 'Próximo a Vencer', criticidad: 'Media' },
+      { subdominio: 'vinculacion.dominio-objetivo.edu.mx', ip: '187.188.42.38', puertos: '80', certificado: 'Sin Certificado Seguro', criticidad: 'Alta' },
+      { subdominio: 'transparencia.dominio-objetivo.edu.mx', ip: '187.188.42.41', puertos: '443', certificado: 'Válido y Actualizado', criticidad: 'Media' },
+      { subdominio: 'repositorio.dominio-objetivo.edu.mx', ip: '187.188.42.45', puertos: '443', certificado: 'Válido y Actualizado', criticidad: 'Baja' },
+      { subdominio: 'egresados.dominio-objetivo.edu.mx', ip: '187.188.42.49', puertos: '443', certificado: 'Válido y Actualizado', criticidad: 'Baja' },
+      { subdominio: 'admision.dominio-objetivo.edu.mx', ip: '187.188.42.52', puertos: '443', certificado: 'Válido y Actualizado', criticidad: 'Alta' },
+      { subdominio: 'vpn.dominio-objetivo.edu.mx', ip: '187.188.42.60', puertos: '443', certificado: 'Válido y Actualizado', criticidad: 'Crítica' },
+      { subdominio: 'dev-portal.dominio-objetivo.edu.mx', ip: '187.188.42.77', puertos: '8080', certificado: 'Certificado Interno', criticidad: 'Crítica' }
+    ];
+
+    let vulnerabilidades = [
+      {
+        id: 'H-01', codigo: 'CONF-04', activo: 'dev-portal.dominio-objetivo.edu.mx',
+        titulo: 'Portal de pruebas accesible desde internet en puerto 8080',
+        severidad: 'Crítica', puntuacion: 9.1, estado: 'Abierta',
+        descripcion: 'Se detectó un entorno de desarrollo abierto al público con directorios visibles y mensajes de depuración activos.',
+        solucion: 'Restringir el acceso únicamente a la red interna y desactivar el modo de pruebas.'
+      },
+      {
+        id: 'H-02', codigo: 'INPV-05', activo: 'api-servicios.dominio-objetivo.edu.mx',
+        titulo: 'Exposición de errores internos en servicio de consultas',
+        severidad: 'Crítica', puntuacion: 9.4, estado: 'Abierta',
+        descripcion: 'El servicio web devuelve detalles técnicos de la base de datos cuando recibe caracteres especiales en las consultas.',
+        solucion: 'Validar estrictamente los parámetros de entrada y mostrar mensajes de error genéricos.'
+      },
+      {
+        id: 'H-03', codigo: 'CRYP-01', activo: 'sistema.dominio-objetivo.edu.mx',
+        titulo: 'Uso de protocolos de cifrado antiguos en el portal principal',
+        severidad: 'Alta', puntuacion: 7.5, estado: 'En Remediación',
+        descripcion: 'El servidor permite conexiones con versiones antiguas de cifrado que pueden ser interceptadas.',
+        solucion: 'Habilitar exclusivamente protocolos modernos de cifrado seguro en el servidor web.'
+      },
+      {
+        id: 'H-04', codigo: 'CONF-07', activo: 'vinculacion.dominio-objetivo.edu.mx',
+        titulo: 'Sitio web operando sin cifrado seguro ni redirección',
+        severidad: 'Alta', puntuacion: 7.4, estado: 'Abierta',
+        descripcion: 'La información transmitida en este subdominio viaja sin protección criptográfica.',
+        solucion: 'Instalar certificado digital de seguridad y redirigir todo el tráfico a conexión cifrada.'
+      },
+      {
+        id: 'H-05', codigo: 'CONF-12', activo: 'aula.dominio-objetivo.edu.mx',
+        titulo: 'Falta de cabeceras de protección contra inyección en navegador',
+        severidad: 'Media', puntuacion: 5.3, estado: 'En Remediación',
+        descripcion: 'La plataforma carece de políticas de seguridad de contenido para bloquear scripts externos.',
+        solucion: 'Configurar cabeceras de seguridad en el servidor para proteger las sesiones de los usuarios.'
+      },
+      {
+        id: 'H-06', codigo: 'SESS-02', activo: 'admision.dominio-objetivo.edu.mx',
+        titulo: 'Cookies de sesión sin atributos completos de aislamiento',
+        severidad: 'Media', puntuacion: 4.8, estado: 'Abierta',
+        descripcion: 'Las sesiones de usuario no cuentan con restricciones estrictas entre sitios.',
+        solucion: 'Activar las banderas de protección y aislamiento en todas las cookies del portal.'
+      },
+      {
+        id: 'H-07', codigo: 'CRYP-03', activo: 'posgrado.dominio-objetivo.edu.mx',
+        titulo: 'Certificado de seguridad próximo a vencer',
+        severidad: 'Media', puntuacion: 4.3, estado: 'Abierta',
+        descripcion: 'El certificado digital caduca en menos de quince días, lo que generará alertas en los navegadores.',
+        solucion: 'Renovar el certificado digital y programar su actualización automática.'
+      },
+      {
+        id: 'H-08', codigo: 'INFO-02', activo: 'www.dominio-objetivo.edu.mx',
+        titulo: 'Exposición de versión exacta del servidor web',
+        severidad: 'Baja', puntuacion: 3.1, estado: 'Mitigada',
+        descripcion: 'Las respuestas del servidor mostraban la versión exacta del software instalado.',
+        solucion: 'Ocultar la información de versión en la configuración del servidor principal.'
+      }
+    ];
+
+    let hallazgoSeleccionado = null;
+
+    function cambiarVista(nombre) {
+      document.querySelectorAll('section').forEach(s => s.classList.add('oculto'));
+      document.getElementById('vista-' + nombre).classList.remove('oculto');
+      document.querySelectorAll('.boton-menu').forEach(b => b.classList.remove('activo'));
+      document.querySelector(`.boton-menu[data-vista="${nombre}"]`).classList.add('activo');
+
+      const titulos = {
+        panel: 'Panel General y Gráficas de Riesgo',
+        rastreo: 'Rastreo Pasivo y Descubrimiento de Activos',
+        hallazgos: 'Gestión y Control de Hallazgos',
+        reportes: 'Exportación de Reportes y Perfiles de Acceso'
+      };
+      document.getElementById('titulo-vista').textContent = titulos[nombre];
+    }
+
+    function insigniaRiesgo(nivel) {
+      const clases = {
+        'Crítica': 'critico',
+        'Alta': 'alto',
+        'Media': 'medio',
+        'Baja': 'bajo'
+      };
+      return `<span class="etiqueta ${clases[nivel] || 'bajo'}">${nivel}</span>`;
+    }
+
+    function insigniaEstado(estado) {
+      const clases = {
+        'Abierta': 'est-abierta',
+        'En Remediación': 'est-proceso',
+        'Mitigada': 'est-mitigada'
+      };
+      return `<span class="etiqueta ${clases[estado] || 'est-abierta'}">${estado}</span>`;
+    }
+
+    function renderizarDonut(conteo) {
+      const svg = document.getElementById('grafica-donut');
+      const leyenda = document.getElementById('leyenda-donut');
+      const items = [
+        { nombre: 'Crítica', valor: conteo['Crítica'], color: '#c084fc' },
+        { nombre: 'Alta', valor: conteo['Alta'], color: '#00d2ff' },
+        { nombre: 'Media', valor: conteo['Media'], color: '#6366f1' },
+        { nombre: 'Baja', valor: conteo['Baja'], color: '#2dd4bf' }
+      ];
+      const total = Math.max(1, items.reduce((acc, x) => acc + x.valor, 0));
+      const radio = 70;
+      const circunferencia = 2 * Math.PI * radio;
+      let acumulado = 0;
+
+      let circulos = `<circle cx="100" cy="100" r="${radio}" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="22"/>`;
+      items.forEach(item => {
+        if (item.valor > 0) {
+          const tramo = (item.valor / total) * circunferencia;
+          const offset = -acumulado;
+          circulos += `<circle cx="100" cy="100" r="${radio}" fill="none" stroke="${item.color}" stroke-width="22" stroke-dasharray="${tramo} ${circunferencia}" stroke-dashoffset="${offset}" transform="rotate(-90 100 100)" stroke-linecap="round"/>`;
+          acumulado += tramo;
+        }
+      });
+
+      circulos += `<text x="100" y="96" fill="#ffffff" font-size="28" font-weight="900" text-anchor="middle">${total}</text>`;
+      circulos += `<text x="100" y="118" fill="#38bdf8" font-size="13" font-weight="700" text-anchor="middle">Activos</text>`;
+      svg.innerHTML = circulos;
+
+      leyenda.innerHTML = items.map(item => `
+        <div class="item-leyenda">
+          <span><span class="marca-color" style="background:${item.color};"></span>${item.nombre}</span>
+          <span style="color:#ffffff; font-weight:800;">${item.valor}</span>
+        </div>
+      `).join('');
+    }
+
+    function actualizarInterfaz() {
+      const activas = vulnerabilidades.filter(v => v.estado !== 'Mitigada');
+      const criticasAltas = activas.filter(v => v.severidad === 'Crítica' || v.severidad === 'Alta').length;
+      const mitigadas = vulnerabilidades.filter(v => v.estado === 'Mitigada').length;
+      const nivelProteccion = Math.min(99, 70 + mitigadas * 4);
+
+      document.getElementById('kpi-activos').textContent = activos.length;
+      document.getElementById('kpi-criticos').textContent = criticasAltas;
+      document.getElementById('kpi-totales').textContent = vulnerabilidades.length;
+      document.getElementById('kpi-resueltos').textContent = `${mitigadas} vulnerabilidad${mitigadas === 1 ? '' : 'es'} mitigada${mitigadas === 1 ? '' : 's'}`;
+      document.getElementById('kpi-proteccion').textContent = nivelProteccion + '%';
+      document.getElementById('insignia-inventario').textContent = `${activos.length} Activos`;
+
+      const conteo = {
+        'Crítica': activas.filter(v => v.severidad === 'Crítica').length,
+        'Alta': activas.filter(v => v.severidad === 'Alta').length,
+        'Media': activas.filter(v => v.severidad === 'Media').length,
+        'Baja': activas.filter(v => v.severidad === 'Baja').length
+      };
+      renderizarDonut(conteo);
+
+      document.getElementById('tabla-activos').innerHTML = activos.map(a => `
+        <tr>
+          <td style="font-weight:700; color:var(--azul-neon);">${a.subdominio}</td>
+          <td>${a.ip}</td>
+          <td style="color:var(--morado-neon); font-weight:700;">${a.puertos}</td>
+          <td>${a.certificado}</td>
+          <td>${insigniaRiesgo(a.criticidad)}</td>
+        </tr>
+      `).join('');
+
+      renderizarTablaHallazgos();
+    }
+
+    function renderizarTablaHallazgos() {
+      const fSev = document.getElementById('filtro-severidad').value;
+      const fEst = document.getElementById('filtro-estado').value;
+      const lista = vulnerabilidades.filter(v => (fSev === 'TODAS' || v.severidad === fSev) && (fEst === 'TODOS' || v.estado === fEst));
+
+      document.getElementById('tabla-vulnerabilidades').innerHTML = lista.map(v => `
+        <tr>
+          <td style="font-weight:700; color:var(--morado-neon);">${v.codigo}</td>
+          <td style="font-weight:700; color:var(--azul-neon);">${v.activo}</td>
+          <td>${v.titulo}</td>
+          <td>${insigniaRiesgo(v.severidad)}</td>
+          <td style="font-weight:800;">${v.puntuacion.toFixed(1)}</td>
+          <td>${insigniaEstado(v.estado)}</td>
+          <td><button class="boton boton-accion" onclick="abrirModal('${v.id}')">Revisar</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function abrirModal(id) {
+      const v = vulnerabilidades.find(x => x.id === id);
+      if (!v) return;
+      hallazgoSeleccionado = id;
+      document.getElementById('modal-codigo').textContent = `${v.id} — ${v.codigo}`;
+      document.getElementById('modal-titulo').textContent = v.titulo;
+      document.getElementById('modal-activo').textContent = v.activo;
+      document.getElementById('modal-riesgo').textContent = `${v.puntuacion.toFixed(1)} (${v.severidad})`;
+      document.getElementById('modal-descripcion').textContent = v.descripcion;
+      document.getElementById('modal-solucion').textContent = v.solucion;
+      document.getElementById('modal-estado').value = v.estado;
+      document.getElementById('ventana-modal').classList.remove('oculto');
+    }
+
+    function cerrarModal() {
+      document.getElementById('ventana-modal').classList.add('oculto');
+    }
+
+    function cambiarEstadoHallazgo() {
+      const v = vulnerabilidades.find(x => x.id === hallazgoSeleccionado);
+      if (v) {
+        v.estado = document.getElementById('modal-estado').value;
+        actualizarInterfaz();
+      }
+    }
+
+    function ejecutarRastreo() {
+      const dominio = document.getElementById('campo-dominio').value.trim();
+      const consola = document.getElementById('consola-rastreo');
+      const boton = document.getElementById('boton-escanear');
+      if (!dominio) return;
+
+      boton.disabled = true;
+      const mensajes = [
+        `<div style="color:#c084fc;">[INICIO] Analizando registros públicos del dominio ${dominio}...</div>`,
+        `<div>[CONSULTA] Verificando subdominios registrados y direcciones IP asociadas...</div>`,
+        `<div>[CERTIFICADOS] Revisando vigencia y nivel de cifrado de certificados digitales...</div>`,
+        `<div style="color:#38bdf8;">[VERIFICACIÓN] Comprobando cabeceras de respuesta sin afectar los servicios...</div>`
+      ];
+
+      let i = 0;
+      const intervalo = setInterval(() => {
+        if (i < mensajes.length) {
+          consola.innerHTML += mensajes[i];
+          consola.scrollTop = consola.scrollHeight;
+          i++;
+        } else {
+          clearInterval(intervalo);
+          boton.disabled = false;
+          const nuevoSub = 'laboratorios.' + dominio;
+          if (!activos.some(a => a.subdominio === nuevoSub)) {
+            activos.unshift({
+              subdominio: nuevoSub,
+              ip: '187.188.42.84',
+              puertos: '443',
+              certificado: 'Válido (Nuevo Activo)',
+              criticidad: 'Media'
+            });
+            consola.innerHTML += `<div style="color:#00d2ff; font-weight:700;">[COMPLETADO] Nuevo activo registrado: ${nuevoSub} (187.188.42.84).</div>`;
+          } else {
+            consola.innerHTML += `<div style="color:#00d2ff; font-weight:700;">[COMPLETADO] Inventario sincronizado sin nuevos subdominios expuestos.</div>`;
+          }
+          consola.scrollTop = consola.scrollHeight;
+          actualizarInterfaz();
+        }
+      }, 450);
+    }
+
+    function descargarCSV() {
+      const filas = ['Código,Activo,Vulnerabilidad,Severidad,Puntuación,Estado',
+        ...vulnerabilidades.map(v => `${v.codigo},${v.activo},"${v.titulo}",${v.severidad},${v.puntuacion},${v.estado}`)
+      ];
+      const archivo = new Blob([filas.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const enlace = document.createElement('a');
+      enlace.href = URL.createObjectURL(archivo);
+      enlace.download = 'WE-EYES_Reporte.csv';
+      enlace.click();
+    }
+
+    actualizarInterfaz();
+  </script>
+</body>
+</html>
